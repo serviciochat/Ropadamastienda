@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atención y Ventas</title>
+  <style>
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background: linear-gradient(135deg, #111b21 0%, #1f2c34 100%);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 28px 18px 110px;
+    }
+
+    /* Vista previa de fondo cuando abren el enlace desde TikTok o Instagram */
+    .showcase {
+      width: 100%;
+      max-width: 520px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 18px;
+      padding: 22px;
+      text-align: center;
+      backdrop-filter: blur(8px);
+    }
+    .showcase-badge {
+      display: inline-block;
+      background: rgba(37, 211, 102, 0.18);
+      color: #7ef2a6;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .showcase h2 { margin: 0 0 8px; font-size: 22px; }
+    .showcase p { margin: 0; font-size: 14px; color: #cbd5e1; line-height: 1.5; }
+
+    /* Botón flotante para abrir/cerrar el chat */
+    .fab-btn {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: #25d366;
+      color: #fff;
+      border: none;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      font-size: 26px;
+      cursor: pointer;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Ventana flotante del chat */
+    .chat-widget {
+      position: fixed;
+      right: 16px;
+      bottom: 86px;
+      width: calc(100% - 32px);
+      max-width: 390px;
+      height: 72dvh;
+      max-height: 560px;
+      background: #efeae2;
+      color: #111;
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+      z-index: 998;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    .chat-widget.hidden {
+      display: none;
+    }
+
+    .header {
+      background: #075e54;
+      color: #fff;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .header-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #25d366;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+    .header-info h1 { margin: 0; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .header-info span { font-size: 11.5px; color: #d9fdd3; }
+    .min-btn {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      width: 30px;
+      height: 30px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .messages {
+      flex: 1;
+      padding: 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .msg {
+      max-width: 85%;
+      padding: 9px 13px;
+      border-radius: 12px;
+      font-size: 14px;
+      line-height: 1.4;
+      white-space: pre-line;
+      animation: fadeIn 0.2s ease;
+    }
+    .bot {
+      background: #ffffff;
+      align-self: flex-start;
+      border-top-left-radius: 2px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    }
+    .user {
+      background: #d9fdd3;
+      align-self: flex-end;
+      border-top-right-radius: 2px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    }
+
+    .quick-bar {
+      padding: 7px 9px;
+      background: #f0f2f5;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      border-top: 1px solid #ddd;
+      white-space: nowrap;
+    }
+    .chip {
+      background: #ffffff;
+      color: #075e54;
+      border: 1px solid #075e54;
+      border-radius: 16px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .chip:active { background: #075e54; color: #fff; }
+
+    .wa-strip { padding: 0 9px 7px; background: #f0f2f5; }
+    .btn-wa {
+      background: #25d366;
+      color: #fff;
+      border: none;
+      border-radius: 16px;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .input-box {
+      display: flex;
+      padding: 8px 9px;
+      background: #f0f2f5;
+      gap: 7px;
+      border-top: 1px solid #e2e2e2;
+    }
+    .input-box input {
+      flex: 1;
+      padding: 9px 13px;
+      border-radius: 20px;
+      border: 1px solid #ccc;
+      outline: none;
+      font-size: 13.5px;
+      background: #fff;
+    }
+    .input-box button {
+      background: #075e54;
+      color: #fff;
+      border: none;
+      border-radius: 20px;
+      padding: 0 14px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body>
+  <section class="showcase">
+    <div class="showcase-badge">ATENCIÓN INMEDIATA</div>
+    <h2 id="heroTitle">Mi Tienda de Ropa</h2>
+    <p id="heroDesc">Consulta precios, tallas, métodos de pago y delivery al instante desde el chat flotante o escríbenos directo por WhatsApp.</p>
+  </section>
+
+  <div class="chat-widget" id="chatWidget">
+    <div class="header">
+      <div class="header-left">
+        <div class="avatar" id="avatarText">MR</div>
+        <div class="header-info">
+          <h1 id="bizName">Mi Tienda de Ropa</h1>
+          <span>● En línea · Respuesta automática</span>
+        </div>
+      </div>
+      <button class="min-btn" title="Minimizar" onclick="toggleChat(false)">—</button>
+    </div>
+
+    <div class="messages" id="messages"></div>
+
+    <div class="quick-bar" id="quickBar"></div>
+
+    <div class="wa-strip">
+      <button class="btn-wa" onclick="abrirWhatsApp()">📲 Hablar / Pedir por WhatsApp</button>
+    </div>
+
+    <div class="input-box">
+      <input type="text" id="userInput" placeholder="Escribe tu pregunta..." onkeydown="if(event.key==='Enter') enviarPregunta()" />
+      <button onclick="enviarPregunta()">Enviar</button>
+    </div>
+  </div>
+
+  <button class="fab-btn" id="fabBtn" title="Abrir chat" onclick="toggleChat()">💬</button>
+
+  <script>
+    const CONFIG = {
+      nombreNegocio: "ropasfashion tienda",
+      descripcionNegocio: "Haz tus consultas rapidas con nuestro chat y escribe para concretar la compra por WhatsApp.",
+      iniciales: "MR",
+      whatsapp: "5841209765400",
+      saludo: "¡Hola! 👋 Escribe tu consulta o toca un botón rápido.",
+
+      botonesRapidos: [
+        { etiqueta: "💳 Método de pago", pregunta: "cual es el metodo de pago" },
+        { etiqueta: "🚚 Delivery", pregunta: "hacen delivery y cual es el costo" },
+        { etiqueta: "📍 Ubicación", pregunta: "donde estan ubicados y son tienda fisica u online" },
+        { etiqueta: "👕 Precios y tallas", pregunta: "tienen franela xs l xl y pantalon de damas precios" }
+      ],
+
+      reglas: [
+        {
+          palabras: ["pago", "pagar", "transferencia", "efectivo", "zelle", "tarjeta", "movil"],
+          respuesta: "💳 Aceptamos:\n• Pago móvil / Transferencia bancaria\n• Efectivo\n• Zelle / Tarjeta (según el caso)"
+        },
+        {
+          palabras: ["costo del delivery", "precio del delivery", "cuanto cuesta el delivery", "envio", "envios", "tarifa"],
+          respuesta: "💵 El delivery en todo ccs a $3 (o gratis en compras desde $100)."
+        },
+        {
+          palabras: ["delivery", "domicilio", "llevan", "mandan"],
+          respuesta: "🚚 Sí, realizamos delivery a domicilio."
+        },
+        {
+          palabras: ["online", "fisica", "físico", "tienda fisica", "local"],
+          respuesta: "🏬 Somos tienda online con entregas personales."
+        },
+        {
+          palabras: ["ubicacion", "ubicación", "ubicados", "donde estan", "dónde están", "direccion", "dirección", "lugar"],
+          respuesta: "📍 Coordinamos entregas personales y somos tienda online."
+        },
+        {
+          palabras: ["franela", "franelas", "camisa", "camisas", "xs", "talla l", "talla xl", "tallas"],
+          respuesta: "👕 Disponibles en tallas XS, L y XL ($12 c/u) colores negro y blanco. Te confirmamos colores y disponibilidad por WhatsApp."
+        },
+        {
+          palabras: ["pantalon", "pantalón", "pantalones", "dama", "damas", "mujer", "mujeres"],
+          respuesta: "👖 Precio: $22. hay en azul rojo verde y tallas a consultar por WhatsApp."
+        },
+        {
+          palabras: ["precio", "precios", "cuanto cuesta", "cuánto cuesta", "valor", "catalogo", "catálogo", "productos"],
+          respuesta: "🛍️ Precios desde 12$ a 22$ depende la prenda cual deseas"
+        },
+        {
+          palabras: ["hola", "buenas", "buenos dias", "buenas tardes", "buenas noches", "info", "informacion", "información"],
+          respuesta: "¡Hola! 👋 ¿En qué te puedo ayudar?"
+        }
+      ],
+
+      noEntendido: "para mas consultas, podemos ayudarte directo por WhatsApp. Toca el botón verde de abajo para escribirnos."
+    };
+
+    document.getElementById("bizName").textContent = CONFIG.nombreNegocio;
+    document.getElementById("heroTitle").textContent = CONFIG.nombreNegocio;
+    document.getElementById("heroDesc").textContent = CONFIG.descripcionNegocio;
+    document.getElementById("avatarText").textContent = CONFIG.iniciales;
+    document.title = "Chat · " + CONFIG.nombreNegocio;
+
+    const widgetEl = document.getElementById("chatWidget");
+    const messagesEl = document.getElementById("messages");
+    const quickBarEl = document.getElementById("quickBar");
+    const inputEl = document.getElementById("userInput");
+    let ultimaConsulta = "Consulta general";
+
+    function toggleChat(forceState) {
+      const isHidden = widgetEl.classList.contains("hidden");
+      const nextOpen = typeof forceState === "boolean" ? forceState : isHidden;
+      widgetEl.classList.toggle("hidden", !nextOpen);
+    }
+
+    function normalizar(texto) {
+      return texto
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .trim();
+    }
+
+    function addMsg(text, sender = "bot") {
+      const div = document.createElement("div");
+      div.className = `msg ${sender}`;
+      div.textContent = text;
+      messagesEl.appendChild(div);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    function buscarRespuesta(textoOriginal) {
+      const limpio = normalizar(textoOriginal);
+      for (const regla of CONFIG.reglas) {
+        for (const palabra of regla.palabras) {
+          if (limpio.includes(normalizar(palabra))) {
+            return regla.respuesta;
+          }
+        }
+      }
+      return CONFIG.noEntendido;
+    }
+
+    function procesarTexto(texto) {
+      const limpio = texto.trim();
+      if (!limpio) return;
+      ultimaConsulta = limpio;
+      addMsg(limpio, "user");
+      const respuesta = buscarRespuesta(limpio);
+      setTimeout(() => {
+        addMsg(respuesta, "bot");
+      }, 180);
+    }
+
+    function enviarPregunta() {
+      const texto = inputEl.value;
+      inputEl.value = "";
+      procesarTexto(texto);
+    }
+
+    function abrirWhatsApp() {
+      const msg = encodeURIComponent(`Hola ${CONFIG.nombreNegocio}, vengo del chat. Consulta: ${ultimaConsulta}`);
+      window.open(`https://wa.me/${CONFIG.whatsapp}?text=${msg}`, "_blank");
+    }
+
+    CONFIG.botonesRapidos.forEach(b => {
+      const btn = document.createElement("button");
+      btn.className = "chip";
+      btn.textContent = b.etiqueta;
+      btn.onclick = () => procesarTexto(b.pregunta);
+      quickBarEl.appendChild(btn);
+    });
+
+    addMsg(CONFIG.saludo, "bot");
+  </script>
+</body>
+</html>
