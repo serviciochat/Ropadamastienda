@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Customer Support & Sales</title>
+  <title>Chat · ropasfashion tienda</title>
   <style>
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body {
@@ -15,34 +15,65 @@
       flex-direction: column;
       align-items: center;
       justify-content: flex-start;
-      padding: 28px 18px 110px;
+      padding: 24px 16px 110px;
     }
 
-    /* Background preview when opening the link from TikTok or Instagram */
+    /* Tarjeta superior de presentación */
     .showcase {
       width: 100%;
       max-width: 520px;
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 18px;
-      padding: 22px;
+      padding: 20px;
       text-align: center;
       backdrop-filter: blur(8px);
+    }
+    .showcase-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
     }
     .showcase-badge {
       display: inline-block;
       background: rgba(37, 211, 102, 0.18);
       color: #7ef2a6;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 5px 10px;
       border-radius: 999px;
-      margin-bottom: 10px;
     }
     .showcase h2 { margin: 0 0 8px; font-size: 22px; }
     .showcase p { margin: 0; font-size: 14px; color: #cbd5e1; line-height: 1.5; }
 
-    /* Floating button to open/close the chat */
+    /* Selector visual ES / EN */
+    .lang-switch {
+      display: inline-flex;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .lang-pill {
+      border: none;
+      background: transparent;
+      color: #cbd5e1;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .lang-pill.active {
+      background: #25d366;
+      color: #0b141a;
+    }
+
+    /* Botón flotante */
     .fab-btn {
       position: fixed;
       right: 18px;
@@ -62,7 +93,7 @@
       justify-content: center;
     }
 
-    /* Floating chat window */
+    /* Ventana flotante del chat */
     .chat-widget {
       position: fixed;
       right: 16px;
@@ -88,16 +119,16 @@
     .header {
       background: #075e54;
       color: #fff;
-      padding: 12px 14px;
+      padding: 11px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
-    .header-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .header-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
     .avatar {
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       background: #25d366;
       color: #fff;
@@ -105,22 +136,24 @@
       align-items: center;
       justify-content: center;
       font-weight: bold;
-      font-size: 15px;
+      font-size: 14px;
       flex-shrink: 0;
     }
-    .header-info h1 { margin: 0; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .header-info span { font-size: 11.5px; color: #d9fdd3; }
+    .header-info { min-width: 0; }
+    .header-info h1 { margin: 0; font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .header-info span { font-size: 11px; color: #d9fdd3; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
     .min-btn {
       background: rgba(255, 255, 255, 0.16);
       color: #fff;
       border: none;
       border-radius: 8px;
-      width: 30px;
-      height: 30px;
-      font-size: 16px;
+      width: 28px;
+      height: 28px;
+      font-size: 15px;
       font-weight: bold;
       cursor: pointer;
-      flex-shrink: 0;
     }
 
     .messages {
@@ -218,9 +251,15 @@
 </head>
 <body>
   <section class="showcase">
-    <div class="showcase-badge">INSTANT SUPPORT</div>
+    <div class="showcase-top">
+      <div class="showcase-badge" id="badgeText">ATENCIÓN INMEDIATA</div>
+      <div class="lang-switch" role="group" aria-label="Idioma / Language">
+        <button type="button" class="lang-pill active" data-lang="es" onclick="cambiarIdioma('es', true)">ES</button>
+        <button type="button" class="lang-pill" data-lang="en" onclick="cambiarIdioma('en', true)">EN</button>
+      </div>
+    </div>
     <h2 id="heroTitle">ropasfashion tienda</h2>
-    <p id="heroDesc">Check prices, sizes, payment methods, and delivery instantly via the floating chat or message us directly on WhatsApp.</p>
+    <p id="heroDesc">Haz tus consultas rápidas con nuestro chat y escribe para concretar la compra por WhatsApp.</p>
   </section>
 
   <div class="chat-widget" id="chatWidget">
@@ -229,10 +268,16 @@
         <div class="avatar" id="avatarText">MR</div>
         <div class="header-info">
           <h1 id="bizName">ropasfashion tienda</h1>
-          <span>● Online · Automated reply</span>
+          <span id="statusText">● En línea · Respuesta automática</span>
         </div>
       </div>
-      <button class="min-btn" title="Minimize" onclick="toggleChat(false)">—</button>
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Idioma del chat / Chat language">
+          <button type="button" class="lang-pill active" data-lang="es" onclick="cambiarIdioma('es', true)">ES</button>
+          <button type="button" class="lang-pill" data-lang="en" onclick="cambiarIdioma('en', true)">EN</button>
+        </div>
+        <button class="min-btn" id="minBtn" title="Minimizar" onclick="toggleChat(false)">—</button>
+      </div>
     </div>
 
     <div class="messages" id="messages"></div>
@@ -240,85 +285,231 @@
     <div class="quick-bar" id="quickBar"></div>
 
     <div class="wa-strip">
-      <button class="btn-wa" onclick="openWhatsApp()">📲 Chat / Order on WhatsApp</button>
+      <button class="btn-wa" id="waBtn" onclick="abrirWhatsApp()">📲 Hablar / Pedir por WhatsApp</button>
     </div>
 
     <div class="input-box">
-      <input type="text" id="userInput" placeholder="Type your question..." onkeydown="if(event.key==='Enter') sendQuestion()" />
-      <button onclick="sendQuestion()">Send</button>
+      <input type="text" id="userInput" placeholder="Escribe tu pregunta..." onkeydown="if(event.key==='Enter') enviarPregunta()" />
+      <button id="sendBtn" onclick="enviarPregunta()">Enviar</button>
     </div>
   </div>
 
-  <button class="fab-btn" id="fabBtn" title="Open chat" onclick="toggleChat()">💬</button>
+  <button class="fab-btn" id="fabBtn" title="Abrir chat" onclick="toggleChat()">💬</button>
 
   <script>
     const CONFIG = {
-      businessName: "ropasfashion tienda",
-      businessDescription: "Make quick inquiries using our chat and message us on WhatsApp to complete your purchase.",
-      initials: "MR",
+      nombreNegocio: "ropasfashion tienda",
+      iniciales: "MR",
       whatsapp: "5841209765400",
-      greeting: "Hello! 👋 Type your question or tap a quick button below.",
 
-      quickButtons: [
-        { label: "💳 Payment methods", question: "what is the payment method" },
-        { label: "🚚 Delivery", question: "do you offer delivery and what is the cost" },
-        { label: "📍 Location", question: "where are you located and are you an online or physical store" },
-        { label: "👕 Prices & sizes", question: "do you have t-shirts xs l xl and women pants prices" }
-      ],
+      textos: {
+        es: {
+          badge: "ATENCIÓN INMEDIATA",
+          descripcionNegocio: "Haz tus consultas rápidas con nuestro chat y escribe para concretar la compra por WhatsApp.",
+          estado: "● En línea · Respuesta automática",
+          saludo: "¡Hola! 👋 Escribe tu consulta o toca un botón rápido.",
+          placeholder: "Escribe tu pregunta...",
+          enviar: "Enviar",
+          botonWa: "📲 Hablar / Pedir por WhatsApp",
+          minimizar: "Minimizar",
+          abrirChat: "Abrir chat",
+          noEntendido: "Para más consultas, podemos ayudarte directo por WhatsApp. Toca el botón verde de abajo para escribirnos.",
+          waPrefijo: "Hola ropasfashion tienda, vengo del chat. Consulta: ",
+          consultaGeneral: "Consulta general",
+          botonesRapidos: [
+            { etiqueta: "💳 Método de pago", pregunta: "cual es el metodo de pago" },
+            { etiqueta: "🚚 Delivery", pregunta: "hacen delivery y cual es el costo" },
+            { etiqueta: "📍 Ubicación", pregunta: "donde estan ubicados y son tienda fisica u online" },
+            { etiqueta: "👕 Precios y tallas", pregunta: "tienen franela xs l xl y pantalon de damas precios" }
+          ]
+        },
+        en: {
+          badge: "INSTANT SUPPORT",
+          descripcionNegocio: "Make quick inquiries using our chat and message us on WhatsApp to complete your purchase.",
+          estado: "● Online · Automated reply",
+          saludo: "Hello! 👋 Type your question or tap a quick button below.",
+          placeholder: "Type your question...",
+          enviar: "Send",
+          botonWa: "📲 Chat / Order on WhatsApp",
+          minimizar: "Minimize",
+          abrirChat: "Open chat",
+          noEntendido: "For further inquiries, we can assist you directly on WhatsApp. Tap the green button below to message us.",
+          waPrefijo: "Hello ropasfashion tienda, I'm coming from the chat. Inquiry: ",
+          consultaGeneral: "General inquiry",
+          botonesRapidos: [
+            { etiqueta: "💳 Payment methods", pregunta: "what is the payment method" },
+            { etiqueta: "🚚 Delivery", pregunta: "do you offer delivery and what is the cost" },
+            { etiqueta: "📍 Location", pregunta: "where are you located and are you an online or physical store" },
+            { etiqueta: "👕 Prices & sizes", pregunta: "do you have t-shirts xs l xl and women pants prices" }
+          ]
+        }
+      },
 
-      rules: [
+      reglas: [
         {
-          keywords: ["payment", "payments", "pay", "transfer", "cash", "zelle", "card", "mobile payment"],
-          reply: "💳 We accept:\n• Mobile payment / Bank transfer\n• Cash\n• Zelle / Card (depending on the order)"
+          palabras: [
+            "pago", "pagar", "transferencia", "efectivo", "zelle", "tarjeta", "movil",
+            "payment", "payments", "pay", "transfer", "cash", "card", "mobile payment"
+          ],
+          respuesta: {
+            es: "💳 Aceptamos:\n• Pago móvil / Transferencia bancaria\n• Efectivo\n• Zelle / Tarjeta (según el caso)",
+            en: "💳 We accept:\n• Mobile payment / Bank transfer\n• Cash\n• Zelle / Card (depending on the order)"
+          }
         },
         {
-          keywords: ["delivery cost", "delivery fee", "delivery price", "how much is delivery", "shipping", "fee", "rate"],
-          reply: "💵 Delivery anywhere in Caracas is $3 (or free on orders from $100)."
+          palabras: [
+            "costo del delivery", "precio del delivery", "cuanto cuesta el delivery", "envio", "envios", "tarifa",
+            "delivery cost", "delivery fee", "delivery price", "how much is delivery", "shipping", "fee", "rate"
+          ],
+          respuesta: {
+            es: "💵 El delivery en todo ccs a $3 (o gratis en compras desde $100).",
+            en: "💵 Delivery anywhere in Caracas is $3 (or free on orders from $100)."
+          }
         },
         {
-          keywords: ["delivery", "deliver", "home delivery", "ship"],
-          reply: "🚚 Yes, we offer home delivery."
+          palabras: [
+            "delivery", "domicilio", "llevan", "mandan",
+            "deliver", "home delivery", "ship"
+          ],
+          respuesta: {
+            es: "🚚 Sí, realizamos delivery a domicilio.",
+            en: "🚚 Yes, we offer home delivery."
+          }
         },
         {
-          keywords: ["online", "physical", "physical store", "shop", "store"],
-          reply: "🏬 We are an online store with personal meet-up deliveries."
+          palabras: [
+            "online", "fisica", "físico", "tienda fisica", "local",
+            "physical", "physical store", "shop", "store"
+          ],
+          respuesta: {
+            es: "🏬 Somos tienda online con entregas personales.",
+            en: "🏬 We are an online store with personal meet-up deliveries."
+          }
         },
         {
-          keywords: ["location", "located", "where are you", "address", "place"],
-          reply: "📍 We coordinate personal deliveries and operate as an online store."
+          palabras: [
+            "ubicacion", "ubicación", "ubicados", "donde estan", "dónde están", "direccion", "dirección", "lugar",
+            "location", "located", "where are you", "address", "place"
+          ],
+          respuesta: {
+            es: "📍 Coordinamos entregas personales y somos tienda online.",
+            en: "📍 We coordinate personal deliveries and operate as an online store."
+          }
         },
         {
-          keywords: ["t-shirt", "t-shirts", "tshirt", "shirt", "shirts", "xs", "size l", "size xl", "sizes"],
-          reply: "👕 Available in sizes XS, L, and XL ($12 each) in black and white. We can confirm colors and stock via WhatsApp."
+          palabras: [
+            "franela", "franelas", "camisa", "camisas", "xs", "talla l", "talla xl", "tallas",
+            "t-shirt", "t-shirts", "tshirt", "shirt", "shirts", "size l", "size xl", "sizes"
+          ],
+          respuesta: {
+            es: "👕 Disponibles en tallas XS, L y XL ($12 c/u) colores negro y blanco. Te confirmamos colores y disponibilidad por WhatsApp.",
+            en: "👕 Available in sizes XS, L, and XL ($12 each) in black and white. We can confirm colors and stock via WhatsApp."
+          }
         },
         {
-          keywords: ["pants", "trousers", "jeans", "women", "woman", "ladies"],
-          reply: "👖 Price: $22. Available in blue, red, and green; check available sizes via WhatsApp."
+          palabras: [
+            "pantalon", "pantalón", "pantalones", "dama", "damas", "mujer", "mujeres",
+            "pants", "trousers", "jeans", "women", "woman", "ladies"
+          ],
+          respuesta: {
+            es: "👖 Precio: $22. Hay en azul, rojo y verde; tallas a consultar por WhatsApp.",
+            en: "👖 Price: $22. Available in blue, red, and green; check available sizes via WhatsApp."
+          }
         },
         {
-          keywords: ["price", "prices", "how much", "cost", "catalog", "products", "items"],
-          reply: "🛍️ Prices range from $12 to $22 depending on the item. Which piece are you looking for?"
+          palabras: [
+            "precio", "precios", "cuanto cuesta", "cuánto cuesta", "valor", "catalogo", "catálogo", "productos",
+            "price", "prices", "how much", "cost", "catalog", "products", "items"
+          ],
+          respuesta: {
+            es: "🛍️ Precios desde 12$ a 22$ depende la prenda, ¿cuál deseas?",
+            en: "🛍️ Prices range from $12 to $22 depending on the item. Which piece are you looking for?"
+          }
         },
         {
-          keywords: ["hello", "hi", "hey", "good morning", "good afternoon", "good evening", "info", "information"],
-          reply: "Hello! 👋 How can I help you today?"
+          palabras: [
+            "hola", "buenas", "buenos dias", "buenas tardes", "buenas noches", "info", "informacion", "información",
+            "hello", "hi", "hey", "good morning", "good afternoon", "good evening", "information"
+          ],
+          respuesta: {
+            es: "¡Hola! 👋 ¿En qué te puedo ayudar?",
+            en: "Hello! 👋 How can I help you today?"
+          }
         }
       ],
 
-      fallback: "For further inquiries, we can assist you directly on WhatsApp. Tap the green button below to message us."
+      marcadoresIngles: [
+        "payment", "payments", "pay", "transfer", "cash", "card", "delivery", "shipping",
+        "cost", "fee", "rate", "online", "physical", "store", "shop", "location", "located",
+        "where", "address", "shirt", "t-shirt", "tshirt", "size", "sizes", "pants", "trousers",
+        "jeans", "women", "ladies", "price", "prices", "how much", "catalog", "products",
+        "hello", "hi", "hey", "morning", "afternoon", "evening"
+      ],
+
+      marcadoresEspanol: [
+        "pago", "pagar", "transferencia", "efectivo", "tarjeta", "movil", "costo", "cuanto",
+        "envio", "envios", "tarifa", "domicilio", "llevan", "mandan", "fisica", "fisico",
+        "local", "ubicacion", "ubicados", "donde", "direccion", "franela", "franelas",
+        "camisa", "camisas", "talla", "tallas", "pantalon", "pantalones", "dama", "damas",
+        "mujer", "mujeres", "precio", "precios", "catalogo", "productos", "hola", "buenas",
+        "buenos", "tardes", "noches", "informacion"
+      ]
     };
 
-    document.getElementById("bizName").textContent = CONFIG.businessName;
-    document.getElementById("heroTitle").textContent = CONFIG.businessName;
-    document.getElementById("heroDesc").textContent = CONFIG.businessDescription;
-    document.getElementById("avatarText").textContent = CONFIG.initials;
-    document.title = "Chat · " + CONFIG.businessName;
+    let idiomaActual = "es";
+    let ultimaConsulta = CONFIG.textos.es.consultaGeneral;
 
     const widgetEl = document.getElementById("chatWidget");
     const messagesEl = document.getElementById("messages");
     const quickBarEl = document.getElementById("quickBar");
     const inputEl = document.getElementById("userInput");
-    let lastInquiry = "General inquiry";
+
+    document.getElementById("bizName").textContent = CONFIG.nombreNegocio;
+    document.getElementById("heroTitle").textContent = CONFIG.nombreNegocio;
+    document.getElementById("avatarText").textContent = CONFIG.iniciales;
+    document.title = "Chat · " + CONFIG.nombreNegocio;
+
+    function actualizarPildorasIdioma() {
+      document.querySelectorAll(".lang-pill").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-lang") === idiomaActual);
+      });
+    }
+
+    function renderizarBotonesRapidos() {
+      quickBarEl.innerHTML = "";
+      CONFIG.textos[idiomaActual].botonesRapidos.forEach(b => {
+        const btn = document.createElement("button");
+        btn.className = "chip";
+        btn.textContent = b.etiqueta;
+        btn.onclick = () => procesarTexto(b.pregunta);
+        quickBarEl.appendChild(btn);
+      });
+    }
+
+    function aplicarIdioma() {
+      const t = CONFIG.textos[idiomaActual];
+      document.documentElement.lang = idiomaActual;
+      document.getElementById("badgeText").textContent = t.badge;
+      document.getElementById("heroDesc").textContent = t.descripcionNegocio;
+      document.getElementById("statusText").textContent = t.estado;
+      document.getElementById("minBtn").title = t.minimizar;
+      document.getElementById("fabBtn").title = t.abrirChat;
+      document.getElementById("waBtn").textContent = t.botonWa;
+      document.getElementById("sendBtn").textContent = t.enviar;
+      inputEl.placeholder = t.placeholder;
+      actualizarPildorasIdioma();
+      renderizarBotonesRapidos();
+    }
+
+    function cambiarIdioma(nuevoIdioma, mostrarSaludo) {
+      if (nuevoIdioma !== "es" && nuevoIdioma !== "en") return;
+      const cambio = idiomaActual !== nuevoIdioma;
+      idiomaActual = nuevoIdioma;
+      aplicarIdioma();
+      if (mostrarSaludo && cambio) {
+        addMsg(CONFIG.textos[idiomaActual].saludo, "bot");
+      }
+    }
 
     function toggleChat(forceState) {
       const isHidden = widgetEl.classList.contains("hidden");
@@ -326,12 +517,24 @@
       widgetEl.classList.toggle("hidden", !nextOpen);
     }
 
-    function normalize(text) {
-      return text
+    function normalizar(texto) {
+      return texto
         .toLowerCase()
         .normalize("NFD")
         .replace(/[\u0300-\u036f]/g, "")
         .trim();
+    }
+
+    function detectarIdioma(textoLimpio) {
+      for (const palabra of CONFIG.marcadoresIngles) {
+        const regex = new RegExp("\\b" + palabra.replace("-", "\\-") + "\\b");
+        if (regex.test(textoLimpio)) return "en";
+      }
+      for (const palabra of CONFIG.marcadoresEspanol) {
+        const regex = new RegExp("\\b" + palabra + "\\b");
+        if (regex.test(textoLimpio)) return "es";
+      }
+      return null;
     }
 
     function addMsg(text, sender = "bot") {
@@ -342,49 +545,49 @@
       messagesEl.scrollTop = messagesEl.scrollHeight;
     }
 
-    function findReply(originalText) {
-      const clean = normalize(originalText);
-      for (const rule of CONFIG.rules) {
-        for (const keyword of rule.keywords) {
-          if (clean.includes(normalize(keyword))) {
-            return rule.reply;
+    function buscarRespuesta(textoOriginal) {
+      const limpio = normalizar(textoOriginal);
+      const detectado = detectarIdioma(limpio);
+      if (detectado && detectado !== idiomaActual) {
+        idiomaActual = detectado;
+        aplicarIdioma();
+      }
+
+      for (const regla of CONFIG.reglas) {
+        for (const palabra of regla.palabras) {
+          if (limpio.includes(normalizar(palabra))) {
+            return regla.respuesta[idiomaActual];
           }
         }
       }
-      return CONFIG.fallback;
+      return CONFIG.textos[idiomaActual].noEntendido;
     }
 
-    function processText(text) {
-      const clean = text.trim();
-      if (!clean) return;
-      lastInquiry = clean;
-      addMsg(clean, "user");
-      const reply = findReply(clean);
+    function procesarTexto(texto) {
+      const limpio = texto.trim();
+      if (!limpio) return;
+      ultimaConsulta = limpio;
+      addMsg(limpio, "user");
+      const respuesta = buscarRespuesta(limpio);
       setTimeout(() => {
-        addMsg(reply, "bot");
+        addMsg(respuesta, "bot");
       }, 180);
     }
 
-    function sendQuestion() {
-      const text = inputEl.value;
+    function enviarPregunta() {
+      const texto = inputEl.value;
       inputEl.value = "";
-      processText(text);
+      procesarTexto(texto);
     }
 
-    function openWhatsApp() {
-      const msg = encodeURIComponent(`Hello ${CONFIG.businessName}, I'm coming from the chat. Inquiry: ${lastInquiry}`);
+    function abrirWhatsApp() {
+      const t = CONFIG.textos[idiomaActual];
+      const msg = encodeURIComponent(t.waPrefijo + ultimaConsulta);
       window.open(`https://wa.me/${CONFIG.whatsapp}?text=${msg}`, "_blank");
     }
 
-    CONFIG.quickButtons.forEach(b => {
-      const btn = document.createElement("button");
-      btn.className = "chip";
-      btn.textContent = b.label;
-      btn.onclick = () => processText(b.question);
-      quickBarEl.appendChild(btn);
-    });
-
-    addMsg(CONFIG.greeting, "bot");
+    aplicarIdioma();
+    addMsg(CONFIG.textos[idiomaActual].saludo, "bot");
   </script>
 </body>
 </html>
