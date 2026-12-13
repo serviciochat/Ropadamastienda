@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Atención y Ventas</title>
+  <title>Customer Support & Sales</title>
   <style>
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body {
@@ -18,7 +18,7 @@
       padding: 28px 18px 110px;
     }
 
-    /* Vista previa de fondo cuando abren el enlace desde TikTok o Instagram */
+    /* Background preview when opening the link from TikTok or Instagram */
     .showcase {
       width: 100%;
       max-width: 520px;
@@ -42,7 +42,7 @@
     .showcase h2 { margin: 0 0 8px; font-size: 22px; }
     .showcase p { margin: 0; font-size: 14px; color: #cbd5e1; line-height: 1.5; }
 
-    /* Botón flotante para abrir/cerrar el chat */
+    /* Floating button to open/close the chat */
     .fab-btn {
       position: fixed;
       right: 18px;
@@ -62,7 +62,7 @@
       justify-content: center;
     }
 
-    /* Ventana flotante del chat */
+    /* Floating chat window */
     .chat-widget {
       position: fixed;
       right: 16px;
@@ -218,9 +218,9 @@
 </head>
 <body>
   <section class="showcase">
-    <div class="showcase-badge">ATENCIÓN INMEDIATA</div>
-    <h2 id="heroTitle">Mi Tienda de Ropa</h2>
-    <p id="heroDesc">Consulta precios, tallas, métodos de pago y delivery al instante desde el chat flotante o escríbenos directo por WhatsApp.</p>
+    <div class="showcase-badge">INSTANT SUPPORT</div>
+    <h2 id="heroTitle">ropasfashion tienda</h2>
+    <p id="heroDesc">Check prices, sizes, payment methods, and delivery instantly via the floating chat or message us directly on WhatsApp.</p>
   </section>
 
   <div class="chat-widget" id="chatWidget">
@@ -228,11 +228,11 @@
       <div class="header-left">
         <div class="avatar" id="avatarText">MR</div>
         <div class="header-info">
-          <h1 id="bizName">Mi Tienda de Ropa</h1>
-          <span>● En línea · Respuesta automática</span>
+          <h1 id="bizName">ropasfashion tienda</h1>
+          <span>● Online · Automated reply</span>
         </div>
       </div>
-      <button class="min-btn" title="Minimizar" onclick="toggleChat(false)">—</button>
+      <button class="min-btn" title="Minimize" onclick="toggleChat(false)">—</button>
     </div>
 
     <div class="messages" id="messages"></div>
@@ -240,85 +240,85 @@
     <div class="quick-bar" id="quickBar"></div>
 
     <div class="wa-strip">
-      <button class="btn-wa" onclick="abrirWhatsApp()">📲 Hablar / Pedir por WhatsApp</button>
+      <button class="btn-wa" onclick="openWhatsApp()">📲 Chat / Order on WhatsApp</button>
     </div>
 
     <div class="input-box">
-      <input type="text" id="userInput" placeholder="Escribe tu pregunta..." onkeydown="if(event.key==='Enter') enviarPregunta()" />
-      <button onclick="enviarPregunta()">Enviar</button>
+      <input type="text" id="userInput" placeholder="Type your question..." onkeydown="if(event.key==='Enter') sendQuestion()" />
+      <button onclick="sendQuestion()">Send</button>
     </div>
   </div>
 
-  <button class="fab-btn" id="fabBtn" title="Abrir chat" onclick="toggleChat()">💬</button>
+  <button class="fab-btn" id="fabBtn" title="Open chat" onclick="toggleChat()">💬</button>
 
   <script>
     const CONFIG = {
-      nombreNegocio: "ropasfashion tienda",
-      descripcionNegocio: "Haz tus consultas rapidas con nuestro chat y escribe para concretar la compra por WhatsApp.",
-      iniciales: "MR",
+      businessName: "ropasfashion tienda",
+      businessDescription: "Make quick inquiries using our chat and message us on WhatsApp to complete your purchase.",
+      initials: "MR",
       whatsapp: "5841209765400",
-      saludo: "¡Hola! 👋 Escribe tu consulta o toca un botón rápido.",
+      greeting: "Hello! 👋 Type your question or tap a quick button below.",
 
-      botonesRapidos: [
-        { etiqueta: "💳 Método de pago", pregunta: "cual es el metodo de pago" },
-        { etiqueta: "🚚 Delivery", pregunta: "hacen delivery y cual es el costo" },
-        { etiqueta: "📍 Ubicación", pregunta: "donde estan ubicados y son tienda fisica u online" },
-        { etiqueta: "👕 Precios y tallas", pregunta: "tienen franela xs l xl y pantalon de damas precios" }
+      quickButtons: [
+        { label: "💳 Payment methods", question: "what is the payment method" },
+        { label: "🚚 Delivery", question: "do you offer delivery and what is the cost" },
+        { label: "📍 Location", question: "where are you located and are you an online or physical store" },
+        { label: "👕 Prices & sizes", question: "do you have t-shirts xs l xl and women pants prices" }
       ],
 
-      reglas: [
+      rules: [
         {
-          palabras: ["pago", "pagar", "transferencia", "efectivo", "zelle", "tarjeta", "movil"],
-          respuesta: "💳 Aceptamos:\n• Pago móvil / Transferencia bancaria\n• Efectivo\n• Zelle / Tarjeta (según el caso)"
+          keywords: ["payment", "payments", "pay", "transfer", "cash", "zelle", "card", "mobile payment"],
+          reply: "💳 We accept:\n• Mobile payment / Bank transfer\n• Cash\n• Zelle / Card (depending on the order)"
         },
         {
-          palabras: ["costo del delivery", "precio del delivery", "cuanto cuesta el delivery", "envio", "envios", "tarifa"],
-          respuesta: "💵 El delivery en todo ccs a $3 (o gratis en compras desde $100)."
+          keywords: ["delivery cost", "delivery fee", "delivery price", "how much is delivery", "shipping", "fee", "rate"],
+          reply: "💵 Delivery anywhere in Caracas is $3 (or free on orders from $100)."
         },
         {
-          palabras: ["delivery", "domicilio", "llevan", "mandan"],
-          respuesta: "🚚 Sí, realizamos delivery a domicilio."
+          keywords: ["delivery", "deliver", "home delivery", "ship"],
+          reply: "🚚 Yes, we offer home delivery."
         },
         {
-          palabras: ["online", "fisica", "físico", "tienda fisica", "local"],
-          respuesta: "🏬 Somos tienda online con entregas personales."
+          keywords: ["online", "physical", "physical store", "shop", "store"],
+          reply: "🏬 We are an online store with personal meet-up deliveries."
         },
         {
-          palabras: ["ubicacion", "ubicación", "ubicados", "donde estan", "dónde están", "direccion", "dirección", "lugar"],
-          respuesta: "📍 Coordinamos entregas personales y somos tienda online."
+          keywords: ["location", "located", "where are you", "address", "place"],
+          reply: "📍 We coordinate personal deliveries and operate as an online store."
         },
         {
-          palabras: ["franela", "franelas", "camisa", "camisas", "xs", "talla l", "talla xl", "tallas"],
-          respuesta: "👕 Disponibles en tallas XS, L y XL ($12 c/u) colores negro y blanco. Te confirmamos colores y disponibilidad por WhatsApp."
+          keywords: ["t-shirt", "t-shirts", "tshirt", "shirt", "shirts", "xs", "size l", "size xl", "sizes"],
+          reply: "👕 Available in sizes XS, L, and XL ($12 each) in black and white. We can confirm colors and stock via WhatsApp."
         },
         {
-          palabras: ["pantalon", "pantalón", "pantalones", "dama", "damas", "mujer", "mujeres"],
-          respuesta: "👖 Precio: $22. hay en azul rojo verde y tallas a consultar por WhatsApp."
+          keywords: ["pants", "trousers", "jeans", "women", "woman", "ladies"],
+          reply: "👖 Price: $22. Available in blue, red, and green; check available sizes via WhatsApp."
         },
         {
-          palabras: ["precio", "precios", "cuanto cuesta", "cuánto cuesta", "valor", "catalogo", "catálogo", "productos"],
-          respuesta: "🛍️ Precios desde 12$ a 22$ depende la prenda cual deseas"
+          keywords: ["price", "prices", "how much", "cost", "catalog", "products", "items"],
+          reply: "🛍️ Prices range from $12 to $22 depending on the item. Which piece are you looking for?"
         },
         {
-          palabras: ["hola", "buenas", "buenos dias", "buenas tardes", "buenas noches", "info", "informacion", "información"],
-          respuesta: "¡Hola! 👋 ¿En qué te puedo ayudar?"
+          keywords: ["hello", "hi", "hey", "good morning", "good afternoon", "good evening", "info", "information"],
+          reply: "Hello! 👋 How can I help you today?"
         }
       ],
 
-      noEntendido: "para mas consultas, podemos ayudarte directo por WhatsApp. Toca el botón verde de abajo para escribirnos."
+      fallback: "For further inquiries, we can assist you directly on WhatsApp. Tap the green button below to message us."
     };
 
-    document.getElementById("bizName").textContent = CONFIG.nombreNegocio;
-    document.getElementById("heroTitle").textContent = CONFIG.nombreNegocio;
-    document.getElementById("heroDesc").textContent = CONFIG.descripcionNegocio;
-    document.getElementById("avatarText").textContent = CONFIG.iniciales;
-    document.title = "Chat · " + CONFIG.nombreNegocio;
+    document.getElementById("bizName").textContent = CONFIG.businessName;
+    document.getElementById("heroTitle").textContent = CONFIG.businessName;
+    document.getElementById("heroDesc").textContent = CONFIG.businessDescription;
+    document.getElementById("avatarText").textContent = CONFIG.initials;
+    document.title = "Chat · " + CONFIG.businessName;
 
     const widgetEl = document.getElementById("chatWidget");
     const messagesEl = document.getElementById("messages");
     const quickBarEl = document.getElementById("quickBar");
     const inputEl = document.getElementById("userInput");
-    let ultimaConsulta = "Consulta general";
+    let lastInquiry = "General inquiry";
 
     function toggleChat(forceState) {
       const isHidden = widgetEl.classList.contains("hidden");
@@ -326,8 +326,8 @@
       widgetEl.classList.toggle("hidden", !nextOpen);
     }
 
-    function normalizar(texto) {
-      return texto
+    function normalize(text) {
+      return text
         .toLowerCase()
         .normalize("NFD")
         .replace(/[\u0300-\u036f]/g, "")
@@ -342,49 +342,49 @@
       messagesEl.scrollTop = messagesEl.scrollHeight;
     }
 
-    function buscarRespuesta(textoOriginal) {
-      const limpio = normalizar(textoOriginal);
-      for (const regla of CONFIG.reglas) {
-        for (const palabra of regla.palabras) {
-          if (limpio.includes(normalizar(palabra))) {
-            return regla.respuesta;
+    function findReply(originalText) {
+      const clean = normalize(originalText);
+      for (const rule of CONFIG.rules) {
+        for (const keyword of rule.keywords) {
+          if (clean.includes(normalize(keyword))) {
+            return rule.reply;
           }
         }
       }
-      return CONFIG.noEntendido;
+      return CONFIG.fallback;
     }
 
-    function procesarTexto(texto) {
-      const limpio = texto.trim();
-      if (!limpio) return;
-      ultimaConsulta = limpio;
-      addMsg(limpio, "user");
-      const respuesta = buscarRespuesta(limpio);
+    function processText(text) {
+      const clean = text.trim();
+      if (!clean) return;
+      lastInquiry = clean;
+      addMsg(clean, "user");
+      const reply = findReply(clean);
       setTimeout(() => {
-        addMsg(respuesta, "bot");
+        addMsg(reply, "bot");
       }, 180);
     }
 
-    function enviarPregunta() {
-      const texto = inputEl.value;
+    function sendQuestion() {
+      const text = inputEl.value;
       inputEl.value = "";
-      procesarTexto(texto);
+      processText(text);
     }
 
-    function abrirWhatsApp() {
-      const msg = encodeURIComponent(`Hola ${CONFIG.nombreNegocio}, vengo del chat. Consulta: ${ultimaConsulta}`);
+    function openWhatsApp() {
+      const msg = encodeURIComponent(`Hello ${CONFIG.businessName}, I'm coming from the chat. Inquiry: ${lastInquiry}`);
       window.open(`https://wa.me/${CONFIG.whatsapp}?text=${msg}`, "_blank");
     }
 
-    CONFIG.botonesRapidos.forEach(b => {
+    CONFIG.quickButtons.forEach(b => {
       const btn = document.createElement("button");
       btn.className = "chip";
-      btn.textContent = b.etiqueta;
-      btn.onclick = () => procesarTexto(b.pregunta);
+      btn.textContent = b.label;
+      btn.onclick = () => processText(b.question);
       quickBarEl.appendChild(btn);
     });
 
-    addMsg(CONFIG.saludo, "bot");
+    addMsg(CONFIG.greeting, "bot");
   </script>
 </body>
 </html>
