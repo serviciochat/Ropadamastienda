@@ -15,7 +15,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: flex-start;
-      padding: 24px 16px 110px;
+      padding: 18px 14px 100px;
     }
 
     /* Tarjeta superior de presentación */
@@ -25,16 +25,9 @@
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 18px;
-      padding: 20px;
+      padding: 18px;
       text-align: center;
       backdrop-filter: blur(8px);
-    }
-    .showcase-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
     }
     .showcase-badge {
       display: inline-block;
@@ -44,48 +37,54 @@
       font-weight: 700;
       padding: 5px 10px;
       border-radius: 999px;
+      margin-bottom: 8px;
     }
-    .showcase h2 { margin: 0 0 8px; font-size: 22px; }
-    .showcase p { margin: 0; font-size: 14px; color: #cbd5e1; line-height: 1.5; }
+    .showcase h2 { margin: 0 0 6px; font-size: 21px; }
+    .showcase p { margin: 0 0 14px; font-size: 13.5px; color: #cbd5e1; line-height: 1.45; }
 
-    /* Selector visual ES / EN */
-    .lang-switch {
-      display: inline-flex;
-      background: rgba(0, 0, 0, 0.28);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 999px;
-      padding: 2px;
-      gap: 2px;
+    /* Selector claro de 2 idiomas */
+    .lang-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
-    .lang-pill {
-      border: none;
-      background: transparent;
-      color: #cbd5e1;
-      font-size: 11.5px;
+    .lang-label {
+      font-size: 12.5px;
+      color: #e2e8f0;
+      font-weight: 600;
+    }
+    .lang-btn-choice {
+      border: 1.5px solid #25d366;
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-size: 12.5px;
       font-weight: 700;
-      padding: 4px 9px;
+      padding: 6px 14px;
       border-radius: 999px;
       cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease;
+      transition: all 0.15s ease;
     }
-    .lang-pill.active {
+    .lang-btn-choice.active {
       background: #25d366;
       color: #0b141a;
+      border-color: #25d366;
     }
 
     /* Botón flotante */
     .fab-btn {
       position: fixed;
-      right: 18px;
-      bottom: 18px;
-      width: 58px;
-      height: 58px;
+      right: 16px;
+      bottom: 16px;
+      width: 56px;
+      height: 56px;
       border-radius: 50%;
       background: #25d366;
       color: #fff;
       border: none;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-      font-size: 26px;
+      font-size: 25px;
       cursor: pointer;
       z-index: 999;
       display: flex;
@@ -96,12 +95,12 @@
     /* Ventana flotante del chat */
     .chat-widget {
       position: fixed;
-      right: 16px;
-      bottom: 86px;
-      width: calc(100% - 32px);
+      right: 14px;
+      bottom: 82px;
+      width: calc(100% - 28px);
       max-width: 390px;
-      height: 72dvh;
-      max-height: 560px;
+      height: 68dvh;
+      max-height: 540px;
       background: #efeae2;
       color: #111;
       border-radius: 18px;
@@ -110,7 +109,6 @@
       overflow: hidden;
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
       z-index: 998;
-      transition: transform 0.2s ease, opacity 0.2s ease;
     }
     .chat-widget.hidden {
       display: none;
@@ -119,16 +117,16 @@
     .header {
       background: #075e54;
       color: #fff;
-      padding: 11px 12px;
+      padding: 10px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
     }
-    .header-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .header-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
     .avatar {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       background: #25d366;
       color: #fff;
@@ -136,13 +134,40 @@
       align-items: center;
       justify-content: center;
       font-weight: bold;
-      font-size: 14px;
+      font-size: 13px;
       flex-shrink: 0;
     }
     .header-info { min-width: 0; }
-    .header-info h1 { margin: 0; font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .header-info h1 { margin: 0; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .header-info span { font-size: 11px; color: #d9fdd3; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .mini-lang {
+      display: inline-flex;
+      background: rgba(0, 0, 0, 0.25);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .mini-lang button {
+      border: none;
+      background: transparent;
+      color: #e2e8f0;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 7px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .mini-lang button.active {
+      background: #25d366;
+      color: #0b141a;
+    }
 
     .min-btn {
       background: rgba(255, 255, 255, 0.16);
@@ -158,17 +183,17 @@
 
     .messages {
       flex: 1;
-      padding: 14px;
+      padding: 12px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 8px;
     }
     .msg {
       max-width: 85%;
-      padding: 9px 13px;
+      padding: 9px 12px;
       border-radius: 12px;
-      font-size: 14px;
+      font-size: 13.5px;
       line-height: 1.4;
       white-space: pre-line;
       animation: fadeIn 0.2s ease;
@@ -187,7 +212,7 @@
     }
 
     .quick-bar {
-      padding: 7px 9px;
+      padding: 7px 8px;
       background: #f0f2f5;
       display: flex;
       gap: 6px;
@@ -208,7 +233,7 @@
     }
     .chip:active { background: #075e54; color: #fff; }
 
-    .wa-strip { padding: 0 9px 7px; background: #f0f2f5; }
+    .wa-strip { padding: 0 8px 7px; background: #f0f2f5; }
     .btn-wa {
       background: #25d366;
       color: #fff;
@@ -223,14 +248,14 @@
 
     .input-box {
       display: flex;
-      padding: 8px 9px;
+      padding: 8px;
       background: #f0f2f5;
-      gap: 7px;
+      gap: 6px;
       border-top: 1px solid #e2e2e2;
     }
     .input-box input {
       flex: 1;
-      padding: 9px 13px;
+      padding: 9px 12px;
       border-radius: 20px;
       border: 1px solid #ccc;
       outline: none;
@@ -251,15 +276,14 @@
 </head>
 <body>
   <section class="showcase">
-    <div class="showcase-top">
-      <div class="showcase-badge" id="badgeText">ATENCIÓN INMEDIATA</div>
-      <div class="lang-switch" role="group" aria-label="Idioma / Language">
-        <button type="button" class="lang-pill active" data-lang="es" onclick="cambiarIdioma('es', true)">ES</button>
-        <button type="button" class="lang-pill" data-lang="en" onclick="cambiarIdioma('en', true)">EN</button>
-      </div>
-    </div>
+    <div class="showcase-badge" id="badgeText">ATENCIÓN INMEDIATA</div>
     <h2 id="heroTitle">ropasfashion tienda</h2>
     <p id="heroDesc">Haz tus consultas rápidas con nuestro chat y escribe para concretar la compra por WhatsApp.</p>
+    <div class="lang-box">
+      <span class="lang-label" id="langLabel">Idioma / Language:</span>
+      <button type="button" class="lang-btn-choice active" data-lang="es" onclick="elegirIdiomaChat('es')">Español</button>
+      <button type="button" class="lang-btn-choice" data-lang="en" onclick="elegirIdiomaChat('en')">English</button>
+    </div>
   </section>
 
   <div class="chat-widget" id="chatWidget">
@@ -271,10 +295,10 @@
           <span id="statusText">● En línea · Respuesta automática</span>
         </div>
       </div>
-      <div class="header-actions">
-        <div class="lang-switch" role="group" aria-label="Idioma del chat / Chat language">
-          <button type="button" class="lang-pill active" data-lang="es" onclick="cambiarIdioma('es', true)">ES</button>
-          <button type="button" class="lang-pill" data-lang="en" onclick="cambiarIdioma('en', true)">EN</button>
+      <div class="header-right">
+        <div class="mini-lang" role="group" aria-label="Idioma del chat">
+          <button type="button" class="active" data-lang="es" onclick="elegirIdiomaChat('es')">ES</button>
+          <button type="button" data-lang="en" onclick="elegirIdiomaChat('en')">EN</button>
         </div>
         <button class="min-btn" id="minBtn" title="Minimizar" onclick="toggleChat(false)">—</button>
       </div>
@@ -306,8 +330,9 @@
         es: {
           badge: "ATENCIÓN INMEDIATA",
           descripcionNegocio: "Haz tus consultas rápidas con nuestro chat y escribe para concretar la compra por WhatsApp.",
+          langLabel: "Idioma del chat:",
           estado: "● En línea · Respuesta automática",
-          saludo: "¡Hola! 👋 Escribe tu consulta o toca un botón rápido.",
+          saludo: "¡Hola! 👋 Has elegido Español. Escribe tu consulta o toca un botón rápido.",
           placeholder: "Escribe tu pregunta...",
           enviar: "Enviar",
           botonWa: "📲 Hablar / Pedir por WhatsApp",
@@ -326,8 +351,9 @@
         en: {
           badge: "INSTANT SUPPORT",
           descripcionNegocio: "Make quick inquiries using our chat and message us on WhatsApp to complete your purchase.",
+          langLabel: "Chat language:",
           estado: "● Online · Automated reply",
-          saludo: "Hello! 👋 Type your question or tap a quick button below.",
+          saludo: "Hello! 👋 You selected English. Type your question or tap a quick button below.",
           placeholder: "Type your question...",
           enviar: "Send",
           botonWa: "📲 Chat / Order on WhatsApp",
@@ -436,23 +462,6 @@
             en: "Hello! 👋 How can I help you today?"
           }
         }
-      ],
-
-      marcadoresIngles: [
-        "payment", "payments", "pay", "transfer", "cash", "card", "delivery", "shipping",
-        "cost", "fee", "rate", "online", "physical", "store", "shop", "location", "located",
-        "where", "address", "shirt", "t-shirt", "tshirt", "size", "sizes", "pants", "trousers",
-        "jeans", "women", "ladies", "price", "prices", "how much", "catalog", "products",
-        "hello", "hi", "hey", "morning", "afternoon", "evening"
-      ],
-
-      marcadoresEspanol: [
-        "pago", "pagar", "transferencia", "efectivo", "tarjeta", "movil", "costo", "cuanto",
-        "envio", "envios", "tarifa", "domicilio", "llevan", "mandan", "fisica", "fisico",
-        "local", "ubicacion", "ubicados", "donde", "direccion", "franela", "franelas",
-        "camisa", "camisas", "talla", "tallas", "pantalon", "pantalones", "dama", "damas",
-        "mujer", "mujeres", "precio", "precios", "catalogo", "productos", "hola", "buenas",
-        "buenos", "tardes", "noches", "informacion"
       ]
     };
 
@@ -469,8 +478,8 @@
     document.getElementById("avatarText").textContent = CONFIG.iniciales;
     document.title = "Chat · " + CONFIG.nombreNegocio;
 
-    function actualizarPildorasIdioma() {
-      document.querySelectorAll(".lang-pill").forEach(btn => {
+    function marcarBotonesIdioma() {
+      document.querySelectorAll("[data-lang]").forEach(btn => {
         btn.classList.toggle("active", btn.getAttribute("data-lang") === idiomaActual);
       });
     }
@@ -491,24 +500,23 @@
       document.documentElement.lang = idiomaActual;
       document.getElementById("badgeText").textContent = t.badge;
       document.getElementById("heroDesc").textContent = t.descripcionNegocio;
+      document.getElementById("langLabel").textContent = t.langLabel;
       document.getElementById("statusText").textContent = t.estado;
       document.getElementById("minBtn").title = t.minimizar;
       document.getElementById("fabBtn").title = t.abrirChat;
       document.getElementById("waBtn").textContent = t.botonWa;
       document.getElementById("sendBtn").textContent = t.enviar;
       inputEl.placeholder = t.placeholder;
-      actualizarPildorasIdioma();
+      marcarBotonesIdioma();
       renderizarBotonesRapidos();
     }
 
-    function cambiarIdioma(nuevoIdioma, mostrarSaludo) {
-      if (nuevoIdioma !== "es" && nuevoIdioma !== "en") return;
-      const cambio = idiomaActual !== nuevoIdioma;
-      idiomaActual = nuevoIdioma;
+    function elegirIdiomaChat(idioma) {
+      if (idioma !== "es" && idioma !== "en") return;
+      idiomaActual = idioma;
       aplicarIdioma();
-      if (mostrarSaludo && cambio) {
-        addMsg(CONFIG.textos[idiomaActual].saludo, "bot");
-      }
+      toggleChat(true);
+      addMsg(CONFIG.textos[idiomaActual].saludo, "bot");
     }
 
     function toggleChat(forceState) {
@@ -525,18 +533,6 @@
         .trim();
     }
 
-    function detectarIdioma(textoLimpio) {
-      for (const palabra of CONFIG.marcadoresIngles) {
-        const regex = new RegExp("\\b" + palabra.replace("-", "\\-") + "\\b");
-        if (regex.test(textoLimpio)) return "en";
-      }
-      for (const palabra of CONFIG.marcadoresEspanol) {
-        const regex = new RegExp("\\b" + palabra + "\\b");
-        if (regex.test(textoLimpio)) return "es";
-      }
-      return null;
-    }
-
     function addMsg(text, sender = "bot") {
       const div = document.createElement("div");
       div.className = `msg ${sender}`;
@@ -547,12 +543,6 @@
 
     function buscarRespuesta(textoOriginal) {
       const limpio = normalizar(textoOriginal);
-      const detectado = detectarIdioma(limpio);
-      if (detectado && detectado !== idiomaActual) {
-        idiomaActual = detectado;
-        aplicarIdioma();
-      }
-
       for (const regla of CONFIG.reglas) {
         for (const palabra of regla.palabras) {
           if (limpio.includes(normalizar(palabra))) {
